@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ProjecTrain - планировщик проектов для macOS</title>
+<meta name="description" content="Бесплатный планировщик проектов для macOS с диаграммой Ганта и форматом MS Project XML.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="en/index.html">
+</head>
+<body class="home">
+<!-- Файл собран tools/build-site.sh, правки вносить в tools/site/ -->
+<header class="top">
+<div class="wrap top-row">
+<a class="brand" href="index.html"><img src="img/icon.png" alt="" width="32" height="32">ProjecTrain</a>
+<nav aria-label="Разделы">
+<ul class="menu">
+<li><a href="index.html" aria-current="page">Главная</a></li>
+<li><a href="index.html#shots">Скриншоты</a></li>
+<li><a href="index.html#app-store">App Store</a></li>
+<li><a href="changelog.html">Что нового</a></li>
+<li><a href="help.html">Справка</a></li>
+<li><a href="index.html#contact">Связь</a></li>
+</ul>
+</nav>
+<a class="lang" href="en/index.html" hreflang="en" lang="en" aria-label="Язык: English">English</a>
+</div>
+</header>
+<main class="wrap">
+<section class="hero">
+<img class="hero-icon" src="img/icon.png" alt="Иконка ProjecTrain" width="128" height="128">
+<div class="hero-text">
+<h1>ProjecTrain</h1>
+<p class="lead">Бесплатный планировщик проектов для macOS с таблицей задач и диаграммой Ганта. Планы хранятся в формате MS Project XML: файл можно отправить коллеге, у которого на Windows стоит MS Project, и открыть его ответ.</p>
+<p class="meta">Версия 0.3 от 15.11.2026. macOS 14.0 или новее. Интерфейс на русском и английском. Проект в разработке.</p>
+<p class="actions"><a class="button" href="#app-store">Mac App Store</a> <a class="button ghost" href="changelog.html">Что нового</a></p>
+</div>
+</section>
+
+<section id="about">
+<h2>Для кого</h2>
+<p>Для тех, кто планирует проекты на Mac: сроки, связи между задачами, ресурсы и ход работ. Если коллеги и заказчики работают в MS Project, план можно передавать им файлом туда и обратно.</p>
+</section>
+
+<section id="features">
+<h2>Что умеет</h2>
+<div class="grid">
+<article class="card">
+<h3>Таблица и диаграмма Ганта</h3>
+<p>Ввод как в Excel: Enter - новая строка, Tab и Shift+Tab - уровень, длительность «5д» или «2н», предшественники строкой «3; 4НН+2д». Полосы на Ганте сдвигаются и растягиваются мышью, связь протягивается от полосы к полосе.</p>
+</article>
+<article class="card">
+<h3>Критический путь</h3>
+<p>Расчёт по методу критического пути: связи всех четырёх типов, лаги, ограничения дат, суммарные задачи, вехи, ручные задачи, полный и свободный резерв. Критические задачи красные, резерв некритических виден пунктиром.</p>
+</article>
+<article class="card">
+<h3>Ресурсы и загрузка</h3>
+<p>Трудовые, материальные и стоимостные ресурсы с ролями, ставками и отпусками. Назначения с трудозатратами и стоимостью, диаграмма нагрузки с подсветкой перегрузки, окно нагрузки по дням, неделям и месяцам, автовыравнивание с предпросмотром.</p>
+</article>
+<article class="card">
+<h3>Базовые планы и отслеживание</h3>
+<p>Базовые планы 0-10 с колонками отклонений, фактические даты, дата состояния, перепланирование незавершённой работы, освоенный объём (PV, EV, AC, SPI, CPI).</p>
+</article>
+<article class="card">
+<h3>Календари и смены</h3>
+<p>Праздники и переносы, производственный календарь РФ на 2026-2027 годы, рабочие недели по периодам, сменные графики (2/2, сутки через трое), смены через полночь, импорт праздников из .ics. Назначения идут по календарям ресурсов.</p>
+</article>
+<article class="card">
+<h3>Обмен с MS Project</h3>
+<p>Основной формат - MS Project XML, файлы .mpp открываются и выгружаются через экспорт. Данные, которые приложение не редактирует (таблицы ставок, формулы пользовательских полей, распределение работ по времени), при сохранении остаются как были. Перед выгрузкой в .mpp видно, что выгрузится и что потеряется.</p>
+</article>
+<article class="card">
+<h3>ИИ-помощник через MCP</h3>
+<p>Внутри приложения есть MCP-сервер <code>projectrain-mcp</code>. ИИ-помощник читает задачи, связи, критический путь, ресурсы и загрузку, а при включённой правке меняет план; правка в открытом плане отменяется по ⌘Z. Claude Desktop, Codex и Claude Code подключаются кнопкой. Данные плана уходят в ИИ-клиент и поставщику его модели.</p>
+</article>
+<article class="card">
+<h3>Без сети и без подписки</h3>
+<p>Приложение бесплатное и не обращается к сети: планы лежат файлами на вашем Mac. MCP-сервер тоже работает локально и читает только выбранную папку.</p>
+</article>
+</div>
+<p>Ещё форматы: MPX (чтение и запись), GanttProject (чтение), GNOME Planner и Primavera P6 XER (запись), CSV, TSV и Excel, печать и экспорт в PDF и PNG. Подробно - в <a href="help.html">справке</a>.</p>
+</section>
+
+<section id="shots">
+<h2>Скриншоты</h2>
+<div class="shots">
+<figure class="shot"><a href="shots/ru/01.svg"><img src="shots/ru/01.svg" alt="Главное окно: таблица задач и диаграмма Ганта" width="1600" height="1000" loading="lazy"></a><figcaption>Главное окно: таблица задач и диаграмма Ганта</figcaption></figure>
+<figure class="shot"><a href="shots/ru/02.svg"><img src="shots/ru/02.svg" alt="Панель свойств задачи" width="1600" height="1000" loading="lazy"></a><figcaption>Панель свойств задачи</figcaption></figure>
+<figure class="shot"><a href="shots/ru/03.svg"><img src="shots/ru/03.svg" alt="Ресурсы и нагрузка" width="1600" height="1000" loading="lazy"></a><figcaption>Ресурсы и нагрузка</figcaption></figure>
+<figure class="shot"><a href="shots/ru/04.svg"><img src="shots/ru/04.svg" alt="Редактор календарей" width="1600" height="1000" loading="lazy"></a><figcaption>Редактор календарей</figcaption></figure>
+<figure class="shot"><a href="shots/ru/05.svg"><img src="shots/ru/05.svg" alt="Базовые планы и отслеживание" width="1600" height="1000" loading="lazy"></a><figcaption>Базовые планы и отслеживание</figcaption></figure>
+<figure class="shot"><a href="shots/ru/06.svg"><img src="shots/ru/06.svg" alt="Подключение ИИ-помощника" width="1600" height="1000" loading="lazy"></a><figcaption>Подключение ИИ-помощника</figcaption></figure>
+</div>
+</section>
+
+<section id="app-store">
+<h2>Mac App Store</h2>
+<p class="store soon">Скоро в Mac App Store</p>
+<p>Требования: macOS 14.0 или новее.</p>
+</section>
+
+<section id="contact">
+<h2>Связь</h2>
+<p>Вопросы, ошибки и предложения: почта <a href="mailto:projectrainapp@mail.ru">projectrainapp@mail.ru</a> или <a href="https://github.com/Wolk88/projectrain-site/issues">GitHub Issues</a>.</p>
+</section>
+
+</main>
+<footer class="bottom">
+<div class="wrap">
+<p>Лицензия будет указана при публикации.</p>
+<p>MS Project и Microsoft - товарные знаки Microsoft Corporation, проект с ней не связан.</p>
+</div>
+</footer>
+</body>
+</html>

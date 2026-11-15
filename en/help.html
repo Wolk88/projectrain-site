@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Help - ProjecTrain</title>
+<meta name="description" content="A free project planner for macOS with a Gantt chart and the MS Project XML file format.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="ru" href="../help.html">
+</head>
+<body class="">
+<!-- Файл собран tools/build-site.sh, правки вносить в tools/site/ -->
+<header class="top">
+<div class="wrap top-row">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="32" height="32">ProjecTrain</a>
+<nav aria-label="Sections">
+<ul class="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="index.html#shots">Screenshots</a></li>
+<li><a href="index.html#app-store">App Store</a></li>
+<li><a href="changelog.html">What's new</a></li>
+<li><a href="help.html" aria-current="page">Help</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="lang" href="../help.html" hreflang="ru" lang="ru" aria-label="Language: Русский">Русский</a>
+</div>
+</header>
+<main class="wrap">
+<article class="doc help">
+<p class="note">This is the same help that opens in the app with ⌘?.</p>
+<h1>ProjecTrain Help</h1>
+<p>ProjecTrain is a project planner with a task table and a Gantt chart. Plans are stored in the MS Project XML format, so you can send a file to a colleague who uses MS Project and open their reply.</p>
+
+<nav>
+<ol>
+<li><a href="#start">Getting Started</a></li>
+<li><a href="#tasks">Tasks and Outline</a></li>
+<li><a href="#links">Links and Constraints</a></li>
+<li><a href="#calendars">Calendars</a></li>
+<li><a href="#resources">Resources and Assignments</a></li>
+<li><a href="#usage">Resource Usage and Leveling</a></li>
+<li><a href="#tracking">Tracking and Baselines</a></li>
+<li><a href="#ev">Earned Value</a></li>
+<li><a href="#view">Filters, Grouping and Columns</a></li>
+<li><a href="#files">Import and Export</a></li>
+<li><a href="#ai">MCP server for AI assistants</a></li>
+<li><a href="#keys">Keyboard Shortcuts</a></li>
+</ol>
+</nav>
+
+<h2 id="start">Getting Started</h2>
+<p>Create a plan with <b>File → New</b> (⌘N). A new plan has two calendars, Standard and Russia, Five-Day Week (with public holidays and moved working days from the Russian production calendar), and is scheduled with the second one. To see what a finished plan looks like, choose <b>Help → Open Sample Project</b>.</p>
+<p>When no projects are open at launch, the Welcome window appears: a new project, the sample and opening a file. Bring it back at any time with <b>Window → Welcome</b> (⇧⌘1).</p>
+<p>A plan window has the task table on the left, the Gantt chart on the right and the inspector for the selected task (<b>View → Inspector</b>, ⌥⌘I). The project name, start date, project calendar, manager, company, currency, description, hours per day and status date are set in <b>Project → Project Information</b> (⌥⌘P). If the start date changed when you save and the plan has constraints, deadlines or manually scheduled dates, the app asks whether to shift them by the same number of days or to change only the project start; actual dates, baselines and the status date are never shifted.</p>
+<p>Plans are saved as MS Project XML (⌘S). .mpp, .mpx and .gan files open as a new unsaved plan: the original file is never overwritten, and saving asks for a name for the XML file. If something could not be imported, the app shows a list of notes.</p>
+<p>Use <b>Edit → Undo</b> (⌘Z) and <b>Redo</b> (⇧⌘Z) to undo and redo changes.</p>
+
+<h2 id="tasks">Tasks and Outline</h2>
+<p>The table works like Excel: Enter on the last row adds a new task, on other rows it starts editing the name; typing on a selected row edits the name. ⌘I adds a task after the selected one, ⇧⌘I adds a subtask. If the project has already started, a new task gets a Start No Earlier Than constraint set to today's working day; you can remove it in the inspector.</p>
+<p>Change the outline level with Tab and ⇧Tab or with <b>Task → Indent</b> (⌘]) and <b>Outdent</b> (⌘[). A task with subtasks becomes a summary task: its dates, duration and cost are calculated from the subtasks, and its % complete from all the leaf tasks of the branch weighted by duration, as in MS Project (100% only when all of them, milestones included, are complete). On a summary task you can only set 0% or 100%, which marks all its subtasks the same way; set other percentages on the subtasks. Reorder tasks with <b>Move Up</b> (⌥↑) and <b>Move Down</b> (⌥↓) or with the mouse: drag a row by the ⠿ handle to the left of its name (if the row is part of a selection, all selected rows move). Dropped between rows, the task goes there at that level; dropped onto a row, it becomes that row's last subtask. Subtasks move with their task, and one ⌘Z undoes the move; dragging is off while the view is sorted or grouped. Collapse and expand the outline with <b>View → Collapse All</b>, <b>Expand All</b> and <b>Show Outline Level</b> 1-5.</p>
+<p>Enter a duration as a number with a unit: <code>5d</code> - days, <code>2w</code> - weeks, <code>3h</code> - hours, <code>30min</code> - minutes, <code>1mo</code> - months (the Russian units <code>д</code>, <code>н</code>, <code>ч</code>, <code>м</code>, <code>мес</code> also work). Use a comma for fractions: <code>1,5w</code>. A duration of 0 makes the task a milestone; so do <b>Task → Make Milestone</b> (⇧⌘M) and the Milestone switch in the inspector, and on a milestone the command reads Make Task and sets the duration back to one day. Enter dates as <code>25.11.2026</code> or <code>25.11</code>.</p>
+<p>The start and finish of an auto scheduled task can be edited in the table and in the inspector. What happens is set in the <b>View</b> menu: <b>Editing Start</b> - Moves the Task (a Start No Earlier Than constraint is set and the duration is kept) or Changes Duration (the finish stays in place); <b>Editing Finish</b> - Changes Duration or Sets a Constraint.</p>
+<p>In the Gantt chart you can drag a bar by its middle to move it, drag its right edge to change the finish and its left edge to change the start while keeping the finish, drag the % complete by the triangle handle on the top edge of the bar (bars 15 pt wide or more have it; at 0% it sits at the left edge; it is not printed or exported), and drag from one bar to another to link tasks. Esc cancels a drag. Double-click a bar to open the task properties, and drag empty space in the chart to scroll it horizontally; selecting a task in the table scrolls the chart to its bar. Moving a bar gives the task a Start No Earlier Than constraint. There are three bar labels: right, left and top, and each can show dates or any table column, including a custom field; they are chosen in <b>View → Bar Labels</b> and in the Settings window (with a top label the bar is thinner and the percentage is not written inside it). The bar color is set in Settings; zoom the timescale with ⌘+ and ⌘-; <b>View → Today</b> scrolls to today and <b>Task → Scroll to Task</b> (⇧⌘T) scrolls to the selected task. Critical tasks are red; the Critical path in red switch is in the Settings window.</p>
+<p>A single task can have its own bar color: the Gantt Bar block in the inspector offers ready colors and Default. The color is used in the window and in print for regular and manually scheduled tasks, summaries and milestones; critical tasks stay red while Critical path in red is on. The color is stored in the file in the text custom field “Цвет полосы ProjecTrain” (usually Text30, or the nearest free field before it if Text30 is taken) as #RRGGBB, so it is kept in both MS Project XML and .mpp.</p>
+<p>A legend under the chart shows the samples: bars (normal, critical, manually scheduled, summary), milestone, baseline, deadline, slack line and two lines. The orange dashed line is today and the solid blue line is the status date; both are labeled in the timescale header. A gray dashed line marks the project start and its calculated finish, and pink shading marks the holidays of the project calendar; the holiday name shows in a tooltip over the day in the timescale header. <b>View → Week Numbers</b> adds ISO week numbers to the dates in the header. Turn the legend on or off in <b>View → Legend</b>. A summary bar shows the completed share of its branch as a light stripe inside the bar; while the branch has an unfinished critical task, the summary bar and the folder icon in the table are red. A dashed line from the end of an unfinished non-critical bar to a tick shows its slack: how far the task can move without moving the project finish. Turn it on or off in <b>View → Show Slack on Chart</b>.</p>
+<p>The inspector sets the contact (as text), notes, fixed cost, task mode (auto or manually scheduled), duration, start and finish, constraint and constraint date, deadline, priority (0-1000), task calendar, predecessors, a hyperlink to a document or page, progress and custom field values. It also shows total and free slack. A gray hint stands under the mode, constraint, deadline, contact, fixed cost, manual actuals and notes; for a critical task a card under the name gives the reason it is critical, and for a summary task the number of critical subtasks. ⌘-click a hyperlink cell to open the link; links to files are shown in Finder.</p>
+<p>Tasks can be copied and pasted through the clipboard, including to and from Excel. <b>Edit → Paste as Subtasks</b> (⌥⌘V) pastes them under the selected task.</p>
+
+<h2 id="links">Links and Constraints</h2>
+<p>Link the selected tasks with <b>Task → Link Tasks</b> (⌘L), by dragging in the Gantt chart, or by typing in the Predecessors column. <b>Unlink Tasks</b> (⇧⌘L) removes the links between the selected tasks.</p>
+<p>Predecessors are row numbers separated by semicolons: <code>3; 4SS+2d</code>. Link types are FS (Finish-to-Start, the default), SS (Start-to-Start), FF (Finish-to-Finish) and SF (Start-to-Finish); the Russian codes ОН, НН, ОО, НО also work. The lag follows the type: <code>+2d</code>, <code>-1d</code>, or a percentage of the predecessor duration, for example <code>-50%</code>.</p>
+<p>The plan is scheduled with the critical path method from the project start date. Constraints: As Soon As Possible, As Late As Possible, Start No Earlier Than, Start No Later Than, Finish No Earlier Than, Finish No Later Than, Must Start On, Must Finish On. A summary task can only have Start No Earlier Than. A deadline does not move the task, but if the task misses it, the inspector shows by how much. Manually scheduled tasks stay on the dates you give them; their dates are edited in the table and in the inspector.</p>
+<p>If links form a loop or a constraint conflicts with links, the app shows a message with the row numbers.</p>
+
+<h2 id="calendars">Calendars</h2>
+<p>Edit calendars in <b>Project → Calendars</b>. A new calendar can be created from scratch or based on the selected one; a calendar with a base calendar takes its work week from the base until it is given its own.</p>
+<ul>
+<li><b>Work Week</b>: each day has working hours as comma-separated intervals, for example <code>8-12, 13-17</code>. An end before the start means a shift past midnight: <code>20-8</code>.</li>
+<li><b>Exceptions</b>: holidays, nonworking or special working days with From and To dates. Every Year makes an exception recur yearly: set the last year of the recurrence or check No End. Holidays can be loaded from an .ics file with Import Holidays from .ics….</li>
+<li><b>Shift Cycle</b>: a 2 on, 2 off schedule, 24 on, 72 off, or a custom cycle from the chosen start date. The cycle is used instead of the work week, and exceptions take priority over it. In an MS Project file the cycle is saved as separate days.</li>
+<li><b>Month Preview</b> shows the working, shortened and nonworking days of the selected calendar.</li>
+</ul>
+<p>The project calendar is chosen in Project Information, a task calendar in the inspector, a resource calendar on the resource form. A calendar used by the project, tasks or resources cannot be deleted.</p>
+
+<h2 id="resources">Resources and Assignments</h2>
+<p>Open the resource list with <b>Project → Resources</b> (⌥⌘R). Resource types: Work (people and equipment, rate per hour), Material (material label and price per unit) and Cost (the amount is set in the assignment). A resource has a group, email, role, max. units, standard rate, cost per use, custom fields and vacations.</p>
+<p>Assign a resource with its switch in the Resources section of the inspector (it lists every project resource) or with Assign to Tasks… in the Resources window. An assignment has units (the share of the resource's time, for example 50%), a material quantity or an amount. Work and cost of a task are calculated from its assignments. A work resource assignment follows the resource calendar: the resource's days off and vacations move the work. If the task has its own calendar, work happens only when both the task and the resource are working; the Ignore resource calendars switch in the inspector schedules such a task by its own calendar only. A task runs from the start of its earliest assignment to the finish of its latest one. If the task and the resource have no working time in common, the task is scheduled by its own calendar and shows up in the Attention list. The inspector warns you when a resource is overallocated. The resource list can be exported to CSV and Excel and imported from CSV, TSV and XLSX with Import Resources…: columns are recognized by their headers (Name, Type, Role, Email, Max. units, Rate, Cost per use), and without a header they are taken in that order. A resource with the same email or name is not added twice; only its empty email and role are filled in.</p>
+<p>Task and resource custom fields (text, number, date, flag) are created in <b>Project → Custom Fields</b>. Task fields appear as table columns and in the inspector; in an MS Project file they are the Text, Number, Date and Flag fields.</p>
+
+<h2 id="usage">Resource Usage and Leveling</h2>
+<p><b>Project → Resource Usage</b> shows, for each work resource, hours and the percentage of available time by day, week or month. Overallocation is red, full load (from 90%) is a stronger accent color. Overallocated Only keeps only overallocated resources; Save Image… saves the visible part as PNG.</p>
+<p>Level… delays tasks that have not started until the overallocation is resolved. Started, manually scheduled and constrained tasks are not moved; if overallocation remains because of them, the app says so. Leveling can be undone like any other change.</p>
+
+<h2 id="tracking">Tracking and Baselines</h2>
+<p>Record progress with % complete, actual start and actual finish (they are used in scheduling). In the Progress section of the inspector you can also enter manual actuals: actual work and actual cost.</p>
+<p><b>Project → Baselines…</b> opens a window where slots are saved and cleared with buttons; saving stores the current start, finish, duration and cost into one of the slots 0-10, for all tasks or only the selected ones. Clearing erases a slot, and the list shows which slots are set. Choose the baseline to compare with in <b>Project → Compare with Baseline</b>; add the Baseline Start, Baseline Finish, Start Variance, Finish Variance, Baseline Cost and Cost Variance columns in <b>View → Columns</b>.</p>
+<p>The status date is set in Project Information: work up to the end of that day is considered done, and the date is shown as a line on the chart. <b>Project → Reschedule Uncompleted Work</b> moves tasks that have not started and are scheduled before the chosen date: they get a Start No Earlier Than constraint on that date. Started tasks are not moved: update their % complete or actual dates. Manually scheduled tasks, summary tasks and tasks with other constraints do not change. The sheet shows the numbers up front: how many tasks will be moved, how many are started, left alone because of constraints and unchanged; if there is nothing to move, the button is disabled.</p>
+<p>The Attention button in the toolbar lists overdue tasks, tasks due in the next 7 days and tasks whose calendar has no working time in common with an assigned resource's calendar; you can mark a task 100% complete right there.</p>
+
+<h2 id="ev">Earned Value</h2>
+<p><b>Project → Earned Value</b> is calculated on the status date (or today if there is none) against the selected baseline:</p>
+<ul>
+<li>PV - planned value to date;</li>
+<li>EV - earned value;</li>
+<li>AC - actual cost;</li>
+<li>SPI - schedule performance index, below 1 means behind schedule;</li>
+<li>CPI - cost performance index, below 1 means over budget.</li>
+</ul>
+<p>Only tasks that have a cost in the baseline are counted, so set the baseline after tasks have assignments with rates.</p>
+
+<h2 id="view">Filters, Grouping and Columns</h2>
+<p>Edit → Find… (⌘F) opens a list of matches in names, contacts, resources, custom fields and notes: press Return or click a row to select the task and scroll the chart to it; the other table rows stay visible and the matched word in the name is highlighted. The Filter field in the toolbar, by contrast, leaves only the matching rows in the table and searches names, contacts and notes.</p>
+<p>The filter field in the toolbar searches names, contacts and notes. The Filters menu has quick filters: hide completed, overdue only, milestones only, due today, in progress today, critical only, plus custom filters and Clear Filters. The quick filters are also in <b>View → Filters</b>.</p>
+<p>Custom filters are created in Manage Filters…: conditions on task fields (including custom fields) with tests such as contains, equals, is before, is after, is within, is empty and others; tasks are shown when all conditions or any condition match. Filters are shared by all plans and are also available in <b>View → Custom Filters</b>.</p>
+<p><b>View → Group By</b> groups tasks by contact or resource, priority, status, milestones or critical. All groups can be collapsed or expanded at once from the <b>View</b> menu.</p>
+<p><b>View → Columns</b> sets the visible columns, their order (drag to reorder) and widths; Default restores the original set. Click a column header to sort the view. The Contact column is hidden by default and is turned on in <b>View → Columns</b>.</p>
+<p>The toolbar is customizable: choose <b>View → Customize Toolbar…</b> or right-click the toolbar. Buttons can be added, removed and rearranged, and the set is remembered between launches. By default the toolbar has Subtask, Up, Down, Undo, Redo, Resources, Baselines and Columns.</p>
+
+<p>The <b>ProjecTrain → Settings…</b> window (⌘,) holds the lasting options: appearance (use system setting, light, dark), bar color, bar labels, week numbers, the Critical path in red switch, and how editing the start and finish of an automatically scheduled task works. Changes apply at once in all open plans.</p>
+
+<h2 id="files">Import and Export</h2>
+<p><b>Open</b>: MS Project XML (.xml), Microsoft Project (.mpp), MPX (.mpx) and GanttProject (.gan). <b>File → Import → Project from File…</b> inserts the tasks of such a file after the selected task; resources and calendars with the same names are merged with existing ones.</p>
+<p><b>File → Import → Tasks from CSV or XLSX…</b> turns each table row (CSV, TSV or XLSX) into a task. Columns are recognized by their headers: name, duration, start, contact, outline level. The old XLS format is not supported.</p>
+<p><b>File → Export</b>:</p>
+<ul>
+<li><b>PDF and PNG</b> - the table with the Gantt chart, as printed. Printing (⌘P) and export let you choose all tasks or the current view, the entire project, the visible part of the Gantt chart or a custom date range, the orientation and fitting to N pages wide.</li>
+<li><b>CSV, TSV and Excel (XLSX)</b> - the task table: all tasks or the current view, visible or all columns. The first column is the outline level.</li>
+<li><b>MPX, Microsoft Project (.mpp), GNOME Planner and Primavera P6 (XER)</b> - the whole plan. Before exporting, a sheet shows what will be written to the file and what will be lost for this plan.</li>
+</ul>
+<p>What is usually lost. Resource custom fields are not exported to any of these formats; manual task actuals are exported only to .mpp (elsewhere actuals follow % complete).</p>
+<ul>
+<li><b>MPX</b>: manually scheduled tasks become auto scheduled; custom fields, baselines, deadlines, priorities, hyperlinks, fixed costs and actual dates are not exported; material and cost resources are exported without a rate; task and resource calendars, work weeks for periods and the shift cycle are not exported; yearly exceptions are expanded into dates; only the first 3 intervals of a calendar day are kept.</li>
+<li><b>.mpp</b>: work weeks for periods and the shift cycle are expanded into calendar exceptions, yearly exceptions into dates; only the first 5 intervals of a calendar day are kept; baselines of the whole project, the project manager, company, description and the currency are not exported.</li>
+<li><b>GNOME Planner</b>: manually scheduled tasks become auto scheduled; custom fields, baselines, deadlines, the contact and hyperlinks are not exported; only Start No Earlier Than and Must Start On constraints are kept; lags in percent are converted to time.</li>
+<li><b>Primavera P6 (XER)</b>: summary tasks become WBS elements and their links are not exported; custom fields are not exported; the status date becomes the P6 data date.</li>
+</ul>
+<p>The sheet before export shows the full list for your plan. MS Project file data that the app does not edit is kept as is when the plan is saved as XML.</p>
+<p>Some tasks are scheduled by MS Project differently from ProjecTrain after it opens the file (.mpp or XML): only some of the task resources have no working time in common with the task calendar, or manual actuals do not match % complete (Project recalculates the actuals or the percentage). The sheet before exporting to .mpp lists them, and saving as XML reports them as save warnings.</p>
+
+<h2 id="ai">MCP server for AI assistants</h2>
+<p>The app includes a program, <code>projectrain-mcp</code>: an MCP server through which an AI assistant reads your plans. It answers questions about tasks, links, the critical path, resources and their load, and works offline. It reads only MS Project XML files from the folder you choose.</p>
+<p>To connect it: <b>Help → Connect an AI Assistant…</b>. In the window choose the plans folder. If your AI client reads one of the settings files shown, click <b>Connect</b> next to it: the app writes the <code>projectrain</code> server section to the file, leaves the other settings as they were, and saves a backup copy <code>&lt;name&gt;.projectrain-backup-&lt;date-time&gt;</code> next to it first. Then restart the client. The button shows the state: <b>Connected</b> means the section matches the current path, folder and editing switch; <b>Update</b> means the section is there but differs (for example, you changed the folder or moved the app); <b>Disconnect</b> removes the section. If the client is not on this Mac, the button is disabled. For another client, expand <b>Another client</b>, copy the ready-made lines (JSON or TOML) and paste them into its settings file: the <code>command</code> field is the path to the program, the <code>args</code> field holds the arguments. The client starts the server; the app does not. The program is at <code>ProjecTrain.app/Contents/MacOS/projectrain-mcp</code>; if you move the app, click <b>Update</b> or copy the lines again.</p>
+<p>The <b>Allow editing</b> switch in the window is on by default: the AI assistant can add and change tasks, links, resources and assignments. Turn it off and the server only reads. If the plan is open in ProjecTrain, the edit appears in the window, a bar "AI assistant changed the plan" with an Undo button is shown at the bottom, and ⌘Z puts the plan back just as after your own edit; the document is marked as changed and saved as usual. If the plan is not open, the edit goes to the file: the server saves a backup copy first, and the plan can be restored with the <code>restore_backup</code> tool (ask the assistant to put it back as it was). For an open plan the assistant can undo its own last edit with the <code>undo_last_edit</code> tool, but only while you have not changed anything after it.</p>
+<p>Plan data goes to the connected AI client and on to the provider of its model. Connect only folders whose contents may be shown to that provider.</p>
+
+<h2 id="keys">Keyboard Shortcuts</h2>
+<table>
+<tr><th colspan="2">File</th></tr>
+<tr><td>⌘N</td><td>New plan</td></tr>
+<tr><td>⌘O</td><td>Open</td></tr>
+<tr><td>⌘W</td><td>Close</td></tr>
+<tr><td>⌘S</td><td>Save</td></tr>
+<tr><td>⇧⌘S</td><td>Save As</td></tr>
+<tr><td>⇧⌘P</td><td>Page Setup</td></tr>
+<tr><td>⌘P</td><td>Print</td></tr>
+<tr><th colspan="2">Edit</th></tr>
+<tr><td>⌘Z / ⇧⌘Z</td><td>Undo / Redo</td></tr>
+<tr><td>⌘X / ⌘C / ⌘V</td><td>Cut / Copy / Paste</td></tr>
+<tr><td>⌥⌘V</td><td>Paste as Subtasks</td></tr>
+<tr><td>⌘A</td><td>Select All</td></tr>
+<tr><th colspan="2">Task</th></tr>
+<tr><td>⌘I</td><td>New Task</td></tr>
+<tr><td>⇧⌘I</td><td>New Subtask</td></tr>
+<tr><td>⌘⌫</td><td>Delete</td></tr>
+<tr><td>F2</td><td>Rename</td></tr>
+<tr><td>⇧⌘M</td><td>Make Milestone / Make Task</td></tr>
+<tr><td>⌥↑ / ⌥↓</td><td>Move Up / Move Down</td></tr>
+<tr><td>⌘] / ⌘[</td><td>Indent / Outdent</td></tr>
+<tr><td>⌘L</td><td>Link Tasks</td></tr>
+<tr><td>⇧⌘L</td><td>Unlink Tasks</td></tr>
+<tr><td>⇧⌘T</td><td>Scroll to Task</td></tr>
+<tr><th colspan="2">Project and View</th></tr>
+<tr><td>⌥⌘P</td><td>Project Information</td></tr>
+<tr><td>⌥⌘R</td><td>Resources</td></tr>
+<tr><td>⌘+ (⌘=) / ⌘-</td><td>Zoom the Gantt chart in / out</td></tr>
+<tr><td>⌥⌘I</td><td>Inspector</td></tr>
+<tr><td>⌘M</td><td>Minimize window</td></tr>
+<tr><td>⌘?</td><td>Help</td></tr>
+<tr><th colspan="2">In the task table</th></tr>
+<tr><td>Return or Enter</td><td>Edit the name; on the last row, add a new task</td></tr>
+<tr><td>Tab / ⇧Tab</td><td>Indent / Outdent (also while editing the name)</td></tr>
+<tr><td>Delete or ⌦</td><td>Delete the selected tasks</td></tr>
+<tr><td>Insert (Help)</td><td>New task after the selected one</td></tr>
+<tr><td>F2</td><td>Rename</td></tr>
+<tr><td>Any letter</td><td>Start editing the name with that letter</td></tr>
+<tr><td>Esc</td><td>Cancel cell editing or a bar drag</td></tr>
+<tr><td>⌘-click a hyperlink</td><td>Open the link or show the file in Finder</td></tr>
+</table>
+</article>
+</main>
+<footer class="bottom">
+<div class="wrap">
+<p>The license will be specified on publication.</p>
+<p>MS Project and Microsoft are trademarks of Microsoft Corporation; this project is not affiliated with it.</p>
+</div>
+</footer>
+</body>
+</html>

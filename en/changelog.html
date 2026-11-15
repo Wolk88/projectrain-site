@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What&#x27;s new - ProjecTrain</title>
+<meta name="description" content="A free project planner for macOS with a Gantt chart and the MS Project XML file format.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="ru" href="../changelog.html">
+</head>
+<body class="">
+<!-- Файл собран tools/build-site.sh, правки вносить в tools/site/ -->
+<header class="top">
+<div class="wrap top-row">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="32" height="32">ProjecTrain</a>
+<nav aria-label="Sections">
+<ul class="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="index.html#shots">Screenshots</a></li>
+<li><a href="index.html#app-store">App Store</a></li>
+<li><a href="changelog.html" aria-current="page">What's new</a></li>
+<li><a href="help.html">Help</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+<a class="lang" href="../changelog.html" hreflang="ru" lang="ru" aria-label="Language: Русский">Русский</a>
+</div>
+</header>
+<main class="wrap">
+<article class="doc">
+<h1>Changelog</h1>
+<h2 id="v0-3">0.3 - 2026-11-15</h2>
+<ul>
+<li>New app icon: the purple timeline.</li>
+<li>The completed part of a task in the Gantt chart is a dark inner bar, as in MS Project; 0% is no longer labelled.</li>
+<li>Resource names to the right of bars by default.</li>
+<li>Task mode is visible at once: a Task Mode column (Auto / Manual) next to the name and a pin icon on manually scheduled tasks.</li>
+<li>The sample project is "in progress": started two weeks ago, finished work recorded as actuals, a status date and a manually scheduled task.</li>
+<li>"Where do we start?" welcome window at launch: new project, sample, open file; Window → Welcome (⇧⌘1).</li>
+<li>Drag tasks with the mouse by the ⠿ handle next to the name: drop between rows to place a task there at that level, or onto a row to make it a subtask; subtasks move with the task, one undo step.</li>
+<li>In the Needs Attention list the button is now "Mark as done"; after clicking it the list closes and a notice with an Undo button appears at the bottom of the window.</li>
+<li>In a project that has already started, a new task gets a Start No Earlier Than constraint on today's working day and no longer appears overdue.</li>
+<li>Milestones and completed tasks no longer show "Has slack 0 d" in the inspector.</li>
+<li>The start and finish of a manually scheduled task are editable fields in the inspector, as in the table.</li>
+<li>All dates in the inspector are shown as dd.mm.yyyy; the time appears in the tooltip.</li>
+<li>In the sample project all tasks now run whole days, starting at 08:00 and finishing at 17:00, with no one-hour shift after a shortened pre-holiday day.</li>
+<li>Default column widths now fit the headers and task names in full; the Contact column is hidden (turn it on in View → Columns…), and the inspector field is labelled "Contact (text)".</li>
+<li>The Today button places the current day at one third of the chart width, and a plan that is in progress now opens on today.</li>
+<li>In the Resources sheet all columns fit without scrolling, the money fields in the form show the currency, and the buttons are named "Save Resource" and "Close".</li>
+<li>In Calendars → Exceptions names and hours now fit in full: columns are sized to the text, the full name shows in a tooltip, and the calendars window is wider.</li>
+<li>In Resource Usage full load (from 90%) is no longer orange but the accent colour, and next to the disabled Level… button it now says why (No overallocation).</li>
+<li>A legend appears under the chart (View → Legend), and the today and status date lines are labeled in the timescale header.</li>
+<li>On the default (weeks) zoom the timescale header shows the year in the week date: "16 Nov 2026".</li>
+<li>The menus have a single Project → Baselines… item instead of three, File → Import is now a submenu, and View gained Needs Attention (⇧⌘A), Filters and Timescale.</li>
+<li>Minor text and label fixes: the status bar says "Tasks: N, summary tasks not counted" and "Baseline: saved" without a number, VoiceOver labels on icon buttons, distinct sample window titles, more visible drag handles, the Needs Attention list closes after you pick a task, the search match is highlighted, a sorting hint on column headers, a tidier Project Properties sheet.</li>
+<li>Unfinished non-critical bars on the chart now show a dashed slack line ending in a tick; toggle it in View → Show Slack on Chart. It also appears in the legend and in print.</li>
+<li>A summary bar shows the completed share of its branch and turns red while the branch has an unfinished critical task; the folder icon in the table is colored the same way.</li>
+<li>Task bars now have a progress handle, a triangle on the top edge that you drag to set % complete, including at 0%; table and chart rows alternate in background. Print has neither the handle nor the striping.</li>
+<li>Selecting a task in the table scrolls the chart to its bar when the bar is off screen; double-clicking a bar opens the task properties; you can drag empty space in the chart to scroll it horizontally.</li>
+<li>View → Week Numbers adds the week number to the dates in the timescale header; the chart marks the project start and calculated finish with a gray dashed line, and calendar holidays are shaded pink with their name in a tooltip over the day in the header.</li>
+<li>The inspector now has gray hints under mode, constraint, deadline, contact, fixed cost, manual actuals and notes; a critical task shows the reason it is critical under its name, a summary task shows its number of critical subtasks, and the red block in the Slack section is gone.</li>
+<li>The top-tier label in the chart header sticks to the left edge of the window until its cell ends, so a week no longer shows only the tail "026".</li>
+<li>The sample project has a non-critical task "Documentation", so the slack dashes are visible on the chart.</li>
+<li>New command Task → Make Milestone (⇧⌘M) and a Milestone switch in the inspector: you no longer have to type a zero duration to get a milestone.</li>
+<li>The toolbar gained Subtask, Up, Down, Undo, Redo, Resources, Baselines and Columns buttons, grouped by purpose, and can be customized from View &gt; Customize Toolbar….</li>
+<li>Settings window (ProjecTrain → Settings…, ⌘,): appearance, bar color, bar label, week numbers, the Critical path in red switch and how editing start and finish works; these items are gone from the View menu (bar label and week numbers stay there too).</li>
+<li>The task inspector lists every project resource with a switch to assign or unassign it; assigned resources show a units field next to it.</li>
+<li>The Reschedule Uncompleted Work sheet now shows, before you apply it, how many tasks will be moved, how many are started, blocked by constraints or unchanged; the button is disabled when there is nothing to move. The inspector shows a Work remaining row for tasks with work.</li>
+<li>Project Information has new Company and Description fields. They are saved in the MS Project XML file (Company and Subject tags), and the export summary warns that other formats do not keep them.</li>
+<li>Edit → Find… (⌘F): a list of matches in names, contacts, resources, custom fields and notes that jumps to the task without filtering the table; the toolbar field is now called "Filter".</li>
+<li>Printing and PDF/PNG export can use a custom date range: from and to dates.</li>
+<li>When you change the project start date, the app asks whether to shift task constraints, deadlines and manual dates by the same number of days or to change only the project start.</li>
+<li>Gantt bar labels in three places: right, left and top, and each can show any table column, including a custom field, or dates (View → Bar Labels and the Settings window); with a top label the bars become thinner.</li>
+<li>Resources can be imported from CSV, TSV and XLSX in the Resources window: matches by email or name are not duplicated, and only their empty email and role are filled in.</li>
+<li>The welcome window and icon-only buttons are now read properly by VoiceOver: they have labels and decorative graphics are hidden.</li>
+<li>MCP server for AI assistants (read-only): the <code>projectrain-mcp</code> program inside the app answers an AI assistant's questions about plans in a chosen folder (tasks, links, critical path, resources and their load); connect it via Help → Connect an AI Assistant….</li>
+<li>AI assistant plan editing (the "Allow editing" switch in the connection window, off by default): tasks, links, resources and assignments are changed in the file, a backup copy is saved before every edit, and the plan can be put back with the restore_backup command.</li>
+<li>The app accepts AI assistant edits to an open plan: an edit lands in the window as a single undo step named "AI assistant edit: ...", and reading sees unsaved changes (works while "Allow editing" is on).</li>
+<li>After an AI assistant edit, the plan window shows a bar "AI assistant changed the plan: ..." with an Undo button; the connection window and Help now say such an edit can be undone with ⌘Z.</li>
+<li>The AI assistant can undo its own last edit in an open plan (the undo_last_edit tool) if you have not changed anything in the window since.</li>
+<li>A task can have its own Gantt bar color (inspector, Gantt Bar block); the color is saved in MS Project XML and .mpp in the text field “Цвет полосы ProjecTrain”, and critical tasks stay red.</li>
+<li>A material unit is adjusted to a form MS Project accepts (for example, "м" becomes "м.", brackets, semicolons and commas are removed), so the file always opens in Project.</li>
+<li>A task's manually entered actuals are now also written per assignment in MS Project XML (actual work, cost, percent, start), so MS Project no longer resets them when it opens the file.</li>
+<li>.mpp writing was corrected against files saved by MS Project itself: custom field names (and the own bar color), notes, baselines 0-10 (including the project summary task), contact, hyperlink, resource email, project manager, currency symbol and assignment progress are written the way Project stores them.</li>
+<li>An .mpp file with a yearly calendar exception (for example, "March 8" repeated for many years) is read correctly: before, such a day turned into a continuous day off lasting decades.</li>
+<li>Scheduling takes resource calendars into account, as MS Project does: an assignment follows the resource calendar (vacations and days off move the work), a task with its own calendar uses the intersection with the resource calendar, and a task runs from its earliest to its latest assignment; assignments write their own dates to MS Project XML and .mpp, resource load and the Resources window show them, and tasks with no working time in common with a resource appear in Attention.</li>
+<li>A summary task's % complete is calculated from all the leaf tasks of the branch weighted by duration, as in MS Project, rather than from its direct subtasks.</li>
+<li>Export to MS Project is more accurate for large plans: assignment progress in XML is written consistently, a hyperlink address with "#" keeps its anchor, and in .mpp resource calendars based on a night shift arrive correctly and task stop and resume points are written.</li>
+<li>A task with a "Start No Later Than" constraint and an incoming finish-to-finish or start-to-finish link is scheduled as in MS Project: such a link does not move its start.</li>
+<li>Editing from AI assistants ("Allow editing") is on by default; the switch stays in the connection window. An AI assistant edit no longer gets "another edit is in progress in the window" when it had to commit cell input first while the app was in the background.</li>
+<li>The task inspector has an Ignore resource calendars switch next to the calendar: a task with its own calendar follows only that calendar; the change can be undone.</li>
+<li>When saving to MS Project XML and .mpp, a calendar shift cycle is expanded for at least 5 years from the project start rather than only for the plan period, so tasks that move later in Project stay on the cycle.</li>
+<li>Before exporting to .mpp and when saving as MS Project XML, the app lists tasks that MS Project will schedule differently: only some of the task resources have no working time in common with the task calendar.</li>
+<li>If a task's manual actuals do not match its % complete, the app warns before exporting to .mpp and when saving as MS Project XML that MS Project will recalculate the actuals or the percentage of those tasks.</li>
+<li>The Saved with warnings sheet appears only when there is a new warning; the same warnings on later saves are shown as a line at the bottom of the window.</li>
+<li>MS Project XML now stores task work and cost as MS Project does: manual actuals that match % complete no longer turn into manual actuals after the file is reopened.</li>
+<li>The Ignore resource calendars setting is saved to and read from .mpp; a task whose calendar has no working time in common with any of its resources gets it in .mpp automatically, as in MS Project XML.</li>
+<li>Calendar exceptions in .mpp files that recur daily, weekly, monthly or yearly by weekday are read correctly; previously only their first day was kept.</li>
+<li>The Connect an AI Assistant window has Connect, Update and Disconnect buttons for clients with a local settings file: the app writes the server to the file itself, keeping the other settings and a backup copy, and the ready-made lines for other clients are folded into an Another client section.</li>
+<li>A daily calendar exception in MS Project XML (Type 1) is read as consecutive days, as in MS Project: an every N days period is no longer applied to it.</li>
+<li>Calendar exceptions in MS Project XML and .mpp that recur every N weekdays (Type 8) are read on the same days as in MS Project; previously only their first day was kept. An every N days exception entered by number of occurrences now takes exactly that many occurrences.</li>
+</ul>
+<h2 id="v0-2">0.2 - 2026-11-13</h2>
+<h3>Tasks</h3>
+<ul>
+<li>New Subtask (⇧⌘I) and Paste as Subtasks (⌥⌘V).</li>
+<li>Move tasks up and down (⌥↑, ⌥↓), rename with F2, copy and paste tasks, including to and from Excel.</li>
+<li>Priority, hyperlink to a document or page, actual start and finish, deadline with an indicator in the table.</li>
+<li>Custom fields for tasks and resources: text, number, date, flag; table columns, inspector panel, sorting and printing.</li>
+<li>Fixed costs for tasks.</li>
+<li>Manual actuals: work, cost and their actual values can be entered by hand.</li>
+<li>Editing the start or finish of an auto-scheduled task follows a setting in the View menu: it moves the task, changes its duration or sets a constraint. Works in the cell, in the inspector and when dragging a bar edge.</li>
+<li>Summary task % complete rolls up from subtasks the way MS Project does it. 100% and "Done" mark all subtasks complete, 0% resets them.</li>
+</ul>
+<h3>Scheduling</h3>
+<ul>
+<li>"As Late As Possible" constraint.</li>
+<li>Yearly calendar exceptions: repeat every year, with or without an end year.</li>
+<li>Earned value: PV, EV, AC, SPI, CPI.</li>
+<li>Resource leveling with preview.</li>
+</ul>
+<h3>Resources</h3>
+<ul>
+<li>Work, material and cost resources: roles, rates, vacations, cost per use.</li>
+<li>Task assignments with work and cost, assigning straight from the Resources window, a list of roles.</li>
+<li>A resource row can be expanded to show its tasks.</li>
+<li>Resource usage window: days, weeks or months, breakdown by task, overallocation highlighting, save as PNG.</li>
+<li>Overallocation is shown in the task inspector and in the status bar.</li>
+<li>Export of the resource list to CSV and Excel.</li>
+</ul>
+<h3>Tracking</h3>
+<ul>
+<li>Baselines 0-10 in one window: save the whole plan or only selected tasks, clear a slot, compare in columns.</li>
+<li>Variance columns for dates and cost.</li>
+<li>Status date and rescheduling of incomplete work.</li>
+<li>Project properties: manager and currency.</li>
+</ul>
+<h3>Calendars</h3>
+<ul>
+<li>Calendar editor: edits apply to the current calendar, a "Custom" mode, an "Every year" flag on exceptions and a "Repeat" column.</li>
+</ul>
+<h3>Import, export and file formats</h3>
+<ul>
+<li>Read and write Microsoft Project files (.mpp). Before writing, a sheet shows what will be exported and what will be lost.</li>
+<li>Read and write MPX.</li>
+<li>Read GanttProject files (.gan): tasks, links, calendar with holidays, resources, fields, baselines.</li>
+<li>Write GNOME Planner and Primavera P6 (XER).</li>
+<li>Export the table to CSV, TSV and Excel (XLSX).</li>
+<li>Import tasks from CSV, TSV and XLSX with a confirmation listing what could not be parsed.</li>
+<li>File &gt; Insert Project…: insert another plan (XML, .mpp, MPX, .gan) after the selected task or as its subtasks, with a report on merged resources, calendars and fields.</li>
+<li>MS Project XML now stores resources, assignments, custom fields, yearly exceptions, project manager and currency.</li>
+</ul>
+<h3>Interface</h3>
+<ul>
+<li>Table column settings: which columns, their order and width.</li>
+<li>Group the view by assignee, priority, status, milestones and criticality.</li>
+<li>Quick filters "Due today" and "In progress today", custom filters with field conditions.</li>
+<li>Context menu and outline levels in the task table.</li>
+<li>Gantt chart: pinch to zoom, bar labels, tooltips, context menu, bar color.</li>
+<li>Print the table with the Gantt chart and export to PDF and PNG across pages.</li>
+<li>Sample project and help in the Help menu (⌘?).</li>
+<li>App icon.</li>
+</ul>
+<h3>Localization</h3>
+<ul>
+<li>English interface using MS Project terminology. The language follows system settings.</li>
+<li>Help in Russian and English.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>.mpp, MPX, XER and Planner files were checked against third-party readers: Cyrillic text in XER, resource units in MPX, exception name alignment in .mpp, night shifts past midnight, link lags.</li>
+<li>Invalid or extreme values in files (huge percentages and lags, far-off exception dates) no longer break reading or writing.</li>
+<li>Protection against damaged or malicious .mpp and XLSX files.</li>
+<li>Autosave notices appear in the notification bar instead of a sheet.</li>
+<li>Saving large plans to .mpp (files over 6.8 MB) no longer crashes the app.</li>
+<li>.mpp files where a task uses the "Unassigned" calendar open and schedule correctly.</li>
+<li>Baseline 1-10 costs and resource custom fields are saved in .mpp.</li>
+<li>Files with very deep XML nesting or broken service attributes no longer crash the app.</li>
+<li>Recalculation after an edit on large plans is 2-10 times faster; MPX and XLSX are written faster.</li>
+</ul>
+<h2 id="v0-1">0.1</h2>
+<p>First version: critical path scheduling, working calendars, MS Project XML, holiday import from .ics, task table and Gantt chart.</p>
+</article>
+</main>
+<footer class="bottom">
+<div class="wrap">
+<p>The license will be specified on publication.</p>
+<p>MS Project and Microsoft are trademarks of Microsoft Corporation; this project is not affiliated with it.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+/* Стили сайта ProjecTrain: без внешних шрифтов и скриптов, тема по системе */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaff;
+  --surface: #ffffff;
+  --text: #1d1b26;
+  --muted: #5d5970;
+  --line: #e3e0ef;
+  --accent: #6247c7;
+  --accent-text: #ffffff;
+  --code: rgba(98, 71, 199, .09);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15131c;
+    --surface: #1e1b28;
+    --text: #ebe9f3;
+    --muted: #a7a2bb;
+    --line: #322e42;
+    --accent: #a593f5;
+    --accent-text: #15131c;
+    --code: rgba(165, 147, 245, .14);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent); }
+code {
+  font: .9em ui-monospace, Menlo, Consolas, monospace;
+  background: var(--code);
+  padding: 0 .25em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { line-height: 1.25; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+/* Шапка */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.top nav { flex: 1 1 auto; }
+.menu { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0; padding: 0; }
+.menu a { color: var(--muted); text-decoration: none; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.lang { font-size: .95rem; border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; text-decoration: none; }
+
+/* Главная */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; padding: 40px 0 8px; }
+.hero-icon { flex: 0 0 auto; width: 128px; height: 128px; }
+.hero-text { flex: 1 1 320px; min-width: 0; }
+.hero h1 { font-size: 2.4rem; margin: 0 0 .5rem; }
+.lead { font-size: 1.15rem; margin: 0 0 .75rem; }
+.meta { color: var(--muted); margin: 0 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.button {
+  display: inline-block; padding: 10px 18px; border-radius: 8px;
+  background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600;
+  border: 1px solid var(--accent);
+}
+.button.ghost { background: transparent; color: var(--accent); }
+.store.soon { display: inline-block; padding: 10px 18px; border: 1px dashed var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; }
+.badge img { display: block; height: 54px; width: auto; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.card p { margin: 0; }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.shot figcaption { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+
+/* Страницы «Что нового» и «Справка» */
+.doc { max-width: 780px; padding: 24px 0 8px; }
+.doc h1 { font-size: 2rem; margin-top: 0; }
+.doc h2 { margin-top: 2rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.doc li { margin-bottom: .35rem; }
+.note { color: var(--muted); }
+.help nav ol { columns: 2 220px; }
+.help table { border-collapse: collapse; display: block; max-width: 100%; overflow-x: auto; }
+.help td, .help th { padding: 4px 14px 4px 0; text-align: left; vertical-align: top; }
+.help th { padding-top: 14px; }
+.help td:first-child { font-weight: 500; white-space: nowrap; }
+@media (max-width: 480px) {
+  .help td:first-child { white-space: normal; }
+  .hero h1 { font-size: 2rem; }
+}
+
+/* Подвал */
+.bottom { margin-top: 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding: 16px 0 32px; }
+.bottom p { margin: .25rem 0; }
